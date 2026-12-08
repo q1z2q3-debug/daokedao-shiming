@@ -1061,7 +1061,33 @@ def sc_che_sm(d):
     caption(d, 690, 76, '釋車第二十四　以制立名', size=15)
     seal(d, 690, 292)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm, 23: sc_bing_sm, 24: sc_che_sm}
+def sc_chuan_sm(d):
+    """释名025 释船：一船之动，椳帆柂橹。"""
+    txt(d, 380, 44, '船，循也　舟，周流也', 12, ZHE)
+    hull = [(192, 244), (250, 262)]
+    for i in range(0, 21):
+        x = 250 + i * 13
+        hull.append((x, 262 + 24 * (1 - ((x - 380) / 130.0) ** 2)))
+    hull += [(556, 248)]
+    ink(d, hull, w=2.2)
+    ink(d, [(250, 262), (510, 262)], w=1.4)
+    ink(d, [(244, 262), (242, 186)], w=1.6)
+    ink(d, [(316, 262), (316, 138)], w=1.8)
+    ink(d, [(316, 138), (438, 246), (316, 262)], w=1.4)
+    ink(d, [(438, 246), (316, 262)], w=1.0, col=FADE)
+    ink(d, [(520, 262), (556, 306), (572, 300)], w=1.6)
+    ink(d, [(430, 288), (352, 326), (334, 318)], w=1.3)
+    txt(d, 242, 172, '椳　巍也，巍巍高貌', 9.5, INK, anchor='mm')
+    txt(d, 442, 132, '帆　泛也，隨風張幔', 9.5, INK, anchor='mm')
+    txt(d, 600, 300, '柂　拖也', 9.5, INK, anchor='lm')
+    txt(d, 604, 322, '弼正船使順流', 9, FADE, anchor='lm')
+    txt(d, 326, 340, '櫓　膂也，用膂力', 9.5, INK, anchor='rm')
+    txt(d, 380, 358, '船，循也，循水而行也', 11, INK)
+    txt(d, 380, 380, '又曰舟，言周流也', 9.5, FADE)
+    caption(d, 690, 76, '釋船第二十五　以循立名', size=15)
+    seal(d, 690, 292)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm, 23: sc_bing_sm, 24: sc_che_sm, 25: sc_chuan_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
