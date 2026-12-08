@@ -811,7 +811,23 @@ def sc_yanyu_sm(d):
     caption(d, 690, 84, '釋言語第十二　以行立名', size=15)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm}
+def sc_yinshi_sm(d):
+    """释名013 释饮食：一肉四法，切烤晒酿。"""
+    txt(d, 380, 46, '膾，會也　炙，炙於火上　脯，搏也　鮓，葅也', 11, ZHE)
+    steps = [('膾', '異切會合', 130), ('炙', '炙於火上', 270),
+             ('脯', '乾燥相搏', 410), ('鮓', '鹽米釀之', 550)]
+    ink(d, [(84, 224), (620, 224)], w=1.2, col=FADE)
+    for nm, tr, x in steps:
+        dot(d, x, 224, 2.4)
+        txt(d, x, 178, nm, 18, INK, True)
+        txt(d, x, 200, tr, 9.5, FADE)
+    box(d, 90, 66, 660, 124, w=1.2, col=FADE)
+    txt(d, 375, 100, '生肉入火：切之、炙之、搏之、釀之', 12, INK, True)
+    txt(d, 380, 290, '一物四法，四法四名，名即其法', 11, FADE)
+    caption(d, 690, 84, '釋飲食第十三　以工立名', size=15)
+    seal(d, 690, 300)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
