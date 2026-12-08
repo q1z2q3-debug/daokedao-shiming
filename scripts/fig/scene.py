@@ -593,7 +593,51 @@ def sc_shan_sm(d):
     caption(d, 690, 84, '釋山第三　以產為聲', size=16)
     seal(d, 690, 326)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm}
+def sc_shui_sm(d):
+    """释名004 释水：平流一线为准，上洲下波，右角晦海。"""
+    import math
+    ink(d, [(60, 200), (700, 200)], w=1.9)
+    # 小洲：扁拱
+    for (x, y, nm) in ((150, 168, '洲　聚也'), (262, 174, '渚　遮也')):
+        arc = []
+        for k in range(15):
+            t = -1 + k / 7.0
+            arc.append((x + 42 * t, y + 8 - 8 * (1 - t * t)))
+        ink(d, arc, w=1.4, col=FADE)
+        ink(d, [(x - 42, y + 8), (x + 42, y + 8)], w=1.0, col=FADE)
+        txt(d, x, y - 26, nm, 10, FADE)
+    # 准
+    box(d, 306, 84, 414, 168, w=1.7)
+    txt(d, 360, 134, '准', 30, INK, True)
+    txt(d, 360, 176, '水，準也　準，平也', 11, ZHE)
+    txt(d, 360, 66, '天下莫平於水　匠人建國必水地', 11, FADE)
+    # 波：澜 长波
+    p1 = []
+    for k in range(0, 160):
+        p1.append((62 + k * 4, 234 + 4.0 * math.sin(k / 9.0)))
+    ink(d, p1, w=1.1, col=FADE)
+    txt(d, 604, 220, '瀾　連也', 10, FADE)
+    # 沦 短波
+    p2 = []
+    for k in range(0, 80):
+        p2.append((62 + k * 8, 272 + 3.4 * math.sin(k / 3.2)))
+    ink(d, p2, w=1.0, col=FADE)
+    txt(d, 604, 260, '淪　倫也', 10, FADE)
+    # 泾 直波
+    for k in range(8):
+        y0 = 302 + k * 4
+        ink(d, [(180, y0), (400, y0 - 10)], w=0.9, col=FADE, jit=0.3)
+    txt(d, 440, 330, '涇　俓也', 10, FADE)
+    # 海：晦色点阵
+    for x in range(600, 668, 6):
+        for y in range(104, 148, 6):
+            dot(d, x, y, 1.3, FADE)
+    box(d, 598, 102, 670, 150, w=0.8, col=FADE)
+    txt(d, 634, 166, '海　晦也', 10, FADE)
+    caption(d, 690, 84, '釋水第四　以準為聲', size=16)
+    seal(d, 690, 360)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')

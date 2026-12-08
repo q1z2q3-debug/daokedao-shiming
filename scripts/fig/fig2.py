@@ -390,7 +390,26 @@ def sm3():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2, 3: sm3}
+def sm4():
+    s, _ = title_block('釋水第四　以準為聲')
+    s += [R(332, 156, 96, 56, 2.0), T(380, 192, '水', 26, INK, 'middle', True)]
+    s += [R(336, 96, 88, 40, 1.3, FADE), T(380, 122, '準，平也', 14, INK, 'middle', True)]
+    s += [R(336, 232, 88, 40, 1.3, FADE), T(380, 258, '匠人水地', 13, INK, 'middle', True)]
+    s += [arrow(380, 136, 380, 156), arrow(380, 232, 380, 212)]
+    s += [R(196, 164, 80, 40, 1.3, FADE), T(236, 190, '說文', 13, INK, 'middle', True)]
+    s += [R(484, 164, 80, 40, 1.3, FADE), T(524, 190, '釋名', 13, INK, 'middle', True)]
+    s += [arrow(276, 184, 332, 184), arrow(484, 184, 428, 184)]
+    s += [T(236, 224, '象眾水並流', 10, FADE, 'middle'), T(524, 224, '準平物也', 10, FADE, 'middle')]
+    cells = [('瀆　獨', '各獨出其所', 96, 70), ('江　公', '小水流入', 530, 70),
+             ('洲　聚', '人所聚息', 96, 254), ('渚　遮', '體高遮水', 530, 254)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 134, 56, 1.2, FADE), T(x + 67, y + 24, lb, 15, INK, 'middle', True),
+              T(x + 67, y + 44, note, 10, FADE, 'middle')]
+    s += concl(316, '水者，非流之謂，乃準之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')
