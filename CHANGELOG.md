@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v1.0.0-APK — 2026-12-08
+
+- **安卓安装包首发**：`daokedao-shiming-v1.0.0.apk`（versionCode 1000 / versionName 1.0.0，包名 `com.runze.daokedaoshiming`，4.5 MB）。
+- 零权限、断网可读：27 课页 + 图一/图二/田字格全内嵌，宋体 400/700 子集各 0.8 MB，字集 2988 字，缺字 0。
+- 正式签名 `runze-release`（证书 SHA-256 `AB46BEAD…`），v1/v2/v3 三项 true，zipalign 4 通过。
+- 启动门三门全过：launchable = `com.runze.daokedaoshiming.MainActivity`；dex 内类名一致；dex 字节无占位符残留。
+- 图标：纸底朱双圈 + 墨「釋」+ 朱印「潤澤」，按 432 基准绘五档 + 透明前景（`scripts/mkicon.py`）。
+- 书库挂载：`docs/dl/daokedao-shiming-v1.0.0.apk` + `SHA256SUMS.txt`，首页下载块随包生灭。
+
 ## v1.0.0 — 2026-12-08
 
 - 第027课《释丧制》导读落盘（79 条），卷八收官；**八卷二十七篇全备，导读层完成，升 v1.0.0**。

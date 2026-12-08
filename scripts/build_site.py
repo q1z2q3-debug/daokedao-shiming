@@ -160,7 +160,7 @@ def build_pages(cnt, chs):
     recent = ''.join('<p><a href="k/%03d.html">第%03d课　%s</a></p>' % (c['no'], c['no'], c['title'])
                      for c in chs if os.path.exists(os.path.join(K, '%03d.html' % c['no'])))
     body = ('<h1>润泽说 道可道之释名</h1>'
-            '<div class="meta">八卷 · 二十七篇 · 以声立训 · 卷一至卷五已全十七篇，卷六已全四篇，八卷二十七篇全备 · v%s</div>'
+            '<div class="meta">八卷 · 二十七篇 · 以声立训 · 八卷二十七篇全备 · v%s</div>'
             '<p style="text-align:center;font-size:14px"><a href="intro.html">叙</a> · '
             '<a href="mulu.html">二十七篇总目</a> · <a href="daihu.html">待补</a> · '
             '已落 <em>%d</em> 课</p>%s<hr><div class="toc">%s</div>') % (VER, cnt, apk_block(VER), recent)
