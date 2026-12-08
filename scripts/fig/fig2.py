@@ -591,7 +591,22 @@ def sm16():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8, 9: sm9, 10: sm10, 11: sm11, 12: sm12, 13: sm13, 14: sm14, 15: sm15, 16: sm16}
+def sm17():
+    s, _ = title_block('釋宮室第十七　以位立名')
+    s += [R(332, 152, 96, 58, 2.0), T(380, 190, '位', 26, INK, 'middle', True)]
+    s += [R(330, 92, 100, 40, 1.3, FADE), T(380, 117, '宮：屋見垣上', 11, INK, 'middle', True)]
+    s += [R(330, 226, 100, 40, 1.3, FADE), T(380, 251, '室：人物實滿', 11, INK, 'middle', True)]
+    s += [arrow(380, 132, 380, 152), arrow(380, 226, 380, 210)]
+    cells = [('奧　秘奧', '不見戶明', 92, 86), ('屋漏　撤薪', '喪禮所由', 522, 86),
+             ('陛　高卑', '納人言之階', 92, 240), ('階　等差', '如梯有等', 522, 240)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 130, 52, 1.2, FADE), T(x + 65, y + 23, lb, 14, INK, 'middle', True),
+              T(x + 65, y + 41, note, 10, FADE, 'middle')]
+    s += concl(330, '宮室者，非棟宇之謂，乃位之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8, 9: sm9, 10: sm10, 11: sm11, 12: sm12, 13: sm13, 14: sm14, 15: sm15, 16: sm16, 17: sm17}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')

@@ -879,7 +879,22 @@ def sc_yifu_sm(d):
     caption(d, 690, 84, '釋衣服第十六　以禮立名', size=15)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm}
+def sc_gongshi_sm(d):
+    """释名017 释宫室：一室四隅各有其义，中央中溜。"""
+    txt(d, 380, 46, '宮，穹也　室，實也', 12, ZHE)
+    ink(d, [(252, 88), (508, 88), (508, 320), (252, 320), (252, 88)], w=1.7)
+    corners = [('屋漏', '西北　喪禮撤薪', 300, 116), ('奧', '西南　不見戶明', 300, 278),
+               ('宧', '東北　陽氣布養', 460, 116), ('窔', '東南　幽冥', 460, 278)]
+    for nm, tr, x, y in corners:
+        txt(d, x, y, nm, 15, INK, True)
+        txt(d, x, y + 20, tr, 9, FADE)
+    txt(d, 380, 200, '中溜', 13, INK, True)
+    txt(d, 380, 220, '直室之中', 9, FADE)
+    txt(d, 380, 358, '一室之內，四角皆有故事', 11, FADE)
+    caption(d, 690, 84, '釋宮室第十七　以位立名', size=15)
+    seal(d, 690, 300)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
