@@ -357,7 +357,23 @@ def sm1():
     s += [seal()]
     return s
 
-FIGS = {1: sm1}
+def sm2():
+    s, _ = title_block('釋地第二　以底承物')
+    s += [R(332, 158, 96, 56, 2.0), T(380, 194, '地', 26, INK, 'middle', True)]
+    s += [R(340, 100, 80, 40, 1.3, FADE), T(380, 126, '底', 18, INK, 'middle', True)]
+    s += [R(340, 232, 80, 40, 1.3, FADE), T(380, 258, '諦', 18, INK, 'middle', True)]
+    s += [arrow(380, 140, 380, 158), arrow(380, 232, 380, 214)]
+    s += [T(430, 126, '其位：在萬物之下', 10, FADE), T(430, 258, '其性：五土信諦', 10, FADE)]
+    cells = [('原　元', '如元氣廣大', 96, 104), ('陸　漉', '水流漉而去', 96, 236),
+             ('隰　蟄', '蟄，濕意也', 536, 104), ('鹵　爐', '如爐火處', 536, 236)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 134, 56, 1.2, FADE), T(x + 67, y + 24, lb, 15, INK, 'middle', True),
+              T(x + 67, y + 44, note, 10, FADE, 'middle')]
+    s += concl(316, '地者，非載之謂，乃底之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')
