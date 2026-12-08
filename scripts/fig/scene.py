@@ -527,42 +527,42 @@ def sc_tian_sm(d):
 
 def sc_di_sm(d):
     """释名002 释地：地平线压底，五色土带并陈，中为器底。"""
-    ink(d, [(60, 248), (700, 248)], w=1.9)
+    ink(d, [(60, 240), (700, 240)], w=1.9)
     # 器形
     box(d, 332, 108, 428, 198, w=1.6)
-    ink(d, [(340, 198), (340, 214)], w=1.1, col=FADE)
-    ink(d, [(420, 198), (420, 214)], w=1.1, col=FADE)
+    ink(d, [(340, 198), (340, 206)], w=1.1, col=FADE)
+    ink(d, [(420, 198), (420, 206)], w=1.1, col=FADE)
     txt(d, 380, 168, '底', 30, INK, True)
-    txt(d, 380, 232, '地，底也　其體底載萬物', 13, ZHE)
+    txt(d, 380, 224, '地，底也　其體底載萬物', 13, ZHE)
     # 五层土带 248-388，每带 28
     bands = [('土青曰黎', 'dot'), ('土黃細密曰埴', 'v'), ('土赤曰鼠肝', 'dotz'),
              ('土白曰漂', 'sp'), ('土黑曰盧', 'h')]
     y = 248
     for (nm, kind) in bands:
         if kind == 'dot':
-            for x in range(70, 560, 9):
+            for x in range(70, 488, 9):
                 for yy in range(y + 6, y + 26, 9): dot(d, x, yy, 1.0, FADE)
-            ink(d, [(60, y), (560, y)], w=0.8, col=FADE)
+            ink(d, [(60, y), (488, y)], w=0.8, col=FADE)
         elif kind == 'v':
-            for x in range(70, 560, 7):
+            for x in range(70, 488, 7):
                 ink(d, [(x, y + 4), (x, y + 24)], w=0.7, col=FADE, jit=0.3)
-            ink(d, [(60, y), (560, y)], w=0.8, col=FADE)
+            ink(d, [(60, y), (488, y)], w=0.8, col=FADE)
         elif kind == 'dotz':
-            for x in range(70, 560, 9):
+            for x in range(70, 488, 9):
                 for yy in range(y + 6, y + 26, 9): dot(d, x, yy, 1.2, ZHE)
-            ink(d, [(60, y), (560, y)], w=0.8, col=FADE)
+            ink(d, [(60, y), (488, y)], w=0.8, col=FADE)
         elif kind == 'sp':
-            for x in range(90, 560, 26): dot(d, x, y + 14, 1.0, FADE)
-            ink(d, [(60, y), (560, y)], w=0.8, col=FADE)
+            for x in range(90, 488, 26): dot(d, x, y + 14, 1.0, FADE)
+            ink(d, [(60, y), (488, y)], w=0.8, col=FADE)
         else:
             for yy in range(y + 5, y + 27, 5):
-                ink(d, [(64, yy), (556, yy)], w=0.7, col=FADE, jit=0.4)
-            ink(d, [(60, y), (560, y)], w=0.8, col=FADE)
-        txt(d, 574, y + 15, nm, 11, FADE, anchor='lm')
+                ink(d, [(64, yy), (484, yy)], w=0.7, col=FADE, jit=0.4)
+            ink(d, [(60, y), (488, y)], w=0.8, col=FADE)
+        txt(d, 502, y + 15, nm, 11, FADE, anchor='lm')
         y += 28
-    ink(d, [(60, 388), (560, 388)], w=1.6)
+    ink(d, [(60, 388), (488, 388)], w=1.6)
     caption(d, 690, 84, '釋地第二　以底承物', size=16)
-    seal(d, 690, 286)
+    seal(d, 690, 300)
 
 SCENES = {1: sc_tian_sm, 2: sc_di_sm}
 
