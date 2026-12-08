@@ -661,7 +661,37 @@ def sc_qiu_sm(d):
     caption(d, 690, 84, '釋丘第五　以成為名', size=16)
     seal(d, 690, 360)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm}
+def sc_dao_sm(d):
+    """释名006 释道：一主道贯中，八岔头标数，路面留迹。"""
+    import math
+    ink(d, [(70, 236), (690, 236)], w=1.6)
+    ink(d, [(70, 252), (690, 252)], w=1.0, col=FADE)
+    for x in range(110, 660, 46):
+        dot(d, x, 244, 1.8)
+    # 八岔头
+    labels = ['二', '三', '四', '五', '六', '七', '八', '九']
+    for k in range(8):
+        x = 130 + k * 68
+        ink(d, [(x - 13, 212), (x, 236)], w=1.2, col=FADE)
+        ink(d, [(x + 13, 212), (x, 236)], w=1.2, col=FADE)
+        txt(d, x, 200, labels[k], 10, FADE)
+    txt(d, 82, 210, '一', 10, FADE)
+    # 蹈
+    box(d, 330, 108, 430, 180, w=1.5)
+    txt(d, 380, 152, '蹈', 30, INK, True)
+    txt(d, 380, 94, '道，蹈也　路，露也', 12, ZHE)
+    txt(d, 380, 300, '一達道路　二達岐旁　三達劇旁　四達衢', 10, FADE)
+    txt(d, 380, 322, '五達康　六達莊　七達劇驂　八達崇期　九達逵', 10, FADE)
+    txt(d, 380, 350, '人所踐蹈而露見也', 12, ZHE)
+    # 蹊、径
+    ink(d, [(120, 320), (196, 300)], w=1.0, col=FADE)
+    txt(d, 118, 340, '蹊　系也', 10, FADE)
+    ink(d, [(566, 300), (642, 320)], w=1.0, col=FADE)
+    txt(d, 588, 340, '徑　經也', 10, FADE)
+    caption(d, 690, 84, '釋道第六　以蹈為聲', size=16)
+    seal(d, 690, 360)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')

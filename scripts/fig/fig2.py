@@ -424,7 +424,24 @@ def sm5():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5}
+def sm6():
+    s, _ = title_block('釋道第六　以蹈為聲')
+    s += [R(332, 160, 96, 56, 2.0), T(380, 196, '道', 26, INK, 'middle', True)]
+    s += [R(190, 168, 84, 40, 1.3, FADE), T(232, 194, '蹈', 18, INK, 'middle', True)]
+    s += [R(486, 168, 84, 40, 1.3, FADE), T(528, 194, '導', 18, INK, 'middle', True)]
+    s += [arrow(274, 188, 332, 188), arrow(486, 188, 428, 188)]
+    s += [T(232, 228, '人所踐蹈而露見', 10, FADE, 'middle'), T(528, 228, '通導萬物（別訓）', 10, FADE, 'middle')]
+    cells = [('衢', '四達，似四齒杷', 96, 66), ('康', '五達，車步充盛', 530, 66),
+             ('劇驂', '七達，比驂馬', 96, 246), ('逵', '九達，齊魯語', 530, 246)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 134, 54, 1.2, FADE), T(x + 67, y + 24, lb, 15, INK, 'middle', True),
+              T(x + 67, y + 43, note, 9, FADE, 'middle')]
+    s += [T(380, 132, '一達至九達：以數立名', 10, FADE, 'middle')]
+    s += concl(318, '道者，非通之謂，乃蹈之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')
