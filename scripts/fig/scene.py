@@ -988,7 +988,30 @@ def sc_yongqi_sm(d):
     caption(d, 690, 76, '釋用器第二十一　以作立名', size=15)
     seal(d, 690, 292)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm}
+def sc_yueqi_sm(d):
+    """释名022 释乐器：八音之目，一器一训，皆以声立名。"""
+    txt(d, 380, 46, '鍾，空也　磬，罄也', 12, ZHE)
+    items = [('金', '鍾', '空', '內空受氣多'), ('石', '磬', '罄', '聲罄罄然堅致'),
+             ('土', '塤', '喧', '聲濁喧喧然'), ('革', '鼓', '郭', '張皮冒之，中空'),
+             ('絲', '瑟', '瑟', '施弦張之，瑟瑟然'), ('木', '柷', '始', '柷柷然，作樂'),
+             ('匏', '笙', '生', '象物貫地而生'), ('竹', '簫', '肅', '聲肅肅而清')]
+    for i, (cai, nm, xun, miao) in enumerate(items):
+        col = i % 4
+        row = i // 4
+        x0 = 64 + col * 148
+        y0 = 100 + row * 118
+        ink(d, [(x0, y0), (x0 + 128, y0), (x0 + 128, y0 + 98), (x0, y0 + 98), (x0, y0)], w=1.0, col=FADE)
+        txt(d, x0 + 12, y0 + 16, cai, 9, ZHE, anchor='lm')
+        txt(d, x0 + 30, y0 + 46, nm, 17, INK, True, anchor='lm')
+        txt(d, x0 + 30, y0 + 48, '', 9, FADE)
+        txt(d, x0 + 88, y0 + 46, xun, 13, ZHE, True, anchor='lm')
+        txt(d, x0 + 14, y0 + 78, miao, 8.5, FADE, anchor='lm')
+    txt(d, 380, 352, '八音之器，名皆其聲', 11, INK)
+    txt(d, 380, 376, '空則受氣，受氣則聲大', 9.5, FADE)
+    caption(d, 690, 76, '釋樂器第二十二　以聲立名', size=15)
+    seal(d, 690, 292)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
