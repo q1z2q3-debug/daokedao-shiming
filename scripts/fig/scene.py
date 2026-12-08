@@ -953,7 +953,42 @@ def sc_dianyi_sm(d):
     caption(d, 690, 76, '釋典藝第二十　以傳立名', size=15)
     seal(d, 690, 292)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm}
+def sc_yongqi_sm(d):
+    """释名021 释用器：一板四序，斧釿鐁锯。"""
+    txt(d, 380, 46, '斧，甫也　甫，始也', 12, ZHE)
+    steps = [('斧', '甫・始　代木', 0), ('釿', '謹・滅跡', 1),
+             ('鐁', '彌・平高下', 2), ('鋸', '倨・依倨句', 3)]
+    for nm, tr, i in steps:
+        x0 = 88 + i * 138
+        ink(d, [(x0, 128), (x0 + 104, 128), (x0 + 104, 236), (x0, 236), (x0, 128)], w=1.2, col=FADE)
+        ink(d, [(x0 + 14, 148), (x0 + 90, 148), (x0 + 90, 216), (x0 + 14, 216), (x0 + 14, 148)], w=1.4)
+        if i == 0:
+            for k in range(3):
+                yy = 158 + k * 20
+                pts = [(x0 + 18 + j * 5, yy + (3 if j % 2 else 0)) for j in range(16)]
+                ink(d, pts, w=1.3)
+        elif i == 1:
+            for k in range(5):
+                xx = x0 + 22 + k * 14
+                ink(d, [(xx, 158), (xx + 8, 208)], w=1.0, col=FADE)
+        elif i == 2:
+            ink(d, [(x0 + 24, 182), (x0 + 80, 182)], w=1.0, col=FADE)
+        else:
+            for yy in range(152, 212, 8):
+                dot(d, x0 + 64, yy, 1.0, FADE)
+            ink(d, [(x0 + 18, 210), (x0 + 88, 154)], w=1.2, col=ZHE)
+        txt(d, x0 + 52, 262, nm, 16, INK, True)
+        txt(d, x0 + 52, 282, tr, 9.5, FADE)
+        if i < 3:
+            arrow = None
+            ink(d, [(x0 + 110, 182), (x0 + 130, 182)], w=1.2)
+            ink(d, [(x0 + 124, 177), (x0 + 130, 182), (x0 + 124, 187)], w=1.2)
+    txt(d, 380, 330, '始用斧代木，已乃制之', 11, INK)
+    txt(d, 380, 356, '末以鐁彌其上而平之，斧跡乃盡', 10, FADE)
+    caption(d, 690, 76, '釋用器第二十一　以作立名', size=15)
+    seal(d, 690, 292)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
