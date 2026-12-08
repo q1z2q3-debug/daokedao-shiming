@@ -1,0 +1,5 @@
+docs/assets/fig2/_*.png
+dist/apk-*/app/src/main/assets/
+dist/apk-*/build/
+*.idsig
+__pycache__/
