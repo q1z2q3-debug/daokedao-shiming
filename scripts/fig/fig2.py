@@ -441,7 +441,22 @@ def sm6():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6}
+def sm7():
+    s, _ = title_block('釋州國第七　以注以向')
+    s += [R(332, 156, 96, 56, 2.0), T(380, 192, '州', 26, INK, 'middle', True)]
+    s += [R(330, 96, 100, 40, 1.3, FADE), T(380, 122, '注：眾所注仰', 11, INK, 'middle', True)]
+    s += [R(330, 232, 100, 40, 1.3, FADE), T(380, 258, '向：眾所向', 11, INK, 'middle', True)]
+    s += [arrow(380, 136, 380, 156), arrow(380, 232, 380, 212)]
+    cells = [('冀', '亂則冀治', 96, 66), ('魯', '民性朴魯', 530, 66),
+             ('吳', '虞其志也', 96, 246), ('鄉', '眾所向也', 530, 246)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 134, 54, 1.2, FADE), T(x + 67, y + 24, lb, 16, INK, 'middle', True),
+              T(x + 67, y + 43, note, 10, FADE, 'middle')]
+    s += concl(318, '州國者，非疆域之謂，乃所向之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')

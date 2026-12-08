@@ -691,7 +691,28 @@ def sc_dao_sm(d):
     caption(d, 690, 84, '釋道第六　以蹈為聲', size=16)
     seal(d, 690, 360)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm}
+def sc_zhou_sm(d):
+    """释名007 释州国：九州环列，豫居中，冀近中。"""
+    import math
+    cx, cy, R = 380, 172, 122
+    states = [('幽', -58, R), ('并', -84, R), ('凉', -118, R), ('雍', -152, R),
+              ('益', -208, R), ('荆', -238, R), ('扬', -270, R), ('徐', -320, R),
+              ('青', -350, R), ('兖', -22, R), ('冀', -76, 84)]
+    for (nm, deg, r) in states:
+        x = cx + r * math.cos(math.radians(deg))
+        y = cy + r * math.sin(math.radians(deg)) * 0.80
+        txt(d, x, y, nm, 17 if nm != '冀' else 15, INK, nm in ('冀',))
+        dot(d, x, y + 14, 1.6)
+    box(d, 338, 146, 422, 204, w=1.6)
+    txt(d, 380, 168, '豫', 22, INK, True)
+    txt(d, 380, 192, '九州之中', 10, FADE)
+    txt(d, 380, 314, '州，注也　郡國所注仰也', 12, ZHE)
+    txt(d, 380, 340, '冀：亂則冀治　弱則冀強　荒則冀豐', 11, FADE)
+    txt(d, 380, 364, '南海：欲同四海名，故言南海', 10, FADE)
+    caption(d, 690, 84, '釋州國第七　以注以向', size=16)
+    seal(d, 690, 360)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
