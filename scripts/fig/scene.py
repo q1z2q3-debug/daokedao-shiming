@@ -754,7 +754,28 @@ def sc_zi_sm(d):
     caption(d, 690, 88, '釋姿容第九　以用立名', size=16)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm}
+def sc_zhangyou_sm(d):
+    """释名010 释长幼：一竖轴自生至老，左岁数右名训。"""
+    txt(d, 380, 44, '人始生曰嬰兒　老而不死曰仙', 11, ZHE)
+    nodes = [(0, '嬰', '抱之嬰前'), (3, '孺', '濡弱也'), (7, '悼', '隱逃其情'),
+             (8, '齔', '毀洗更生'), (15, '童', '未巾冠'), (20, '弱', '柔弱也'),
+             (30, '壯', '丁壯也'), (40, '強', '堅強也'), (50, '艾', '斷割不疑'),
+             (60, '耆', '指事使人'), (70, '耄', '髮白耄耄'), (80, '耋', '皮黑如鐵'),
+             (90, '鮐背', '背有鮐文'), (100, '期頤', '孝子盡養')]
+    y0, y1 = 76, 352
+    dy = (y1 - y0) / (len(nodes) - 1)
+    ink(d, [(306, y0 - 6), (306, y1 + 6)], w=1.2, col=FADE)
+    for i, (age, nm, tr) in enumerate(nodes):
+        y = y0 + dy * i
+        dot(d, 306, y, 2.2)
+        txt(d, 292, y, str(age), 11, FADE, False, 'rm')
+        txt(d, 324, y, nm, 14, INK, True, 'lm')
+        txt(d, 380, y, tr, 9.5, FADE, False, 'lm')
+    txt(d, 380, 380, '一生之名，皆以身體一處之變而立', 10.5, FADE)
+    caption(d, 690, 80, '釋長幼第十　以變立名', size=15)
+    seal(d, 690, 300)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
