@@ -894,7 +894,27 @@ def sc_gongshi_sm(d):
     caption(d, 690, 84, '釋宮室第十七　以位立名', size=15)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm}
+def sc_chuangzhang_sm(d):
+    """释名018 释床帐：一床之界，同心三重。"""
+    txt(d, 380, 44, '床，裝也　席，釋也', 12, ZHE)
+    ink(d, [(292, 112), (468, 112), (468, 288), (292, 288), (292, 112)], w=1.0, col=FADE)
+    ink(d, [(316, 136), (444, 136), (444, 264), (316, 264), (316, 136)], w=1.2)
+    ink(d, [(340, 160), (420, 160), (420, 240), (340, 240), (340, 160)], w=2.0)
+    txt(d, 380, 196, '床', 20, INK, True)
+    txt(d, 380, 218, '裝也', 9, FADE)
+    txt(d, 380, 152, '帳　張也', 10, INK)
+    txt(d, 380, 254, '席·簟·褥　貼身', 10, INK)
+    txt(d, 380, 104, '承塵·帟　張在人上', 9.5, FADE)
+    txt(d, 380, 300, '帖　床前帷，帖帖而垂', 9.5, FADE)
+    txt(d, 282, 150, '扆　在後所依倚', 10, INK, anchor='rm')
+    txt(d, 282, 254, '屏風　可以障風', 10, INK, anchor='rm')
+    txt(d, 478, 150, '帷　圍也，自障圍', 10, INK, anchor='lm')
+    txt(d, 478, 254, '幕　在表之稱', 10, INK, anchor='lm')
+    txt(d, 380, 356, '貼身者席，張者帳，圍者帷，障者屏風', 11, FADE)
+    caption(d, 690, 78, '釋床帳第十八　以界立名', size=15)
+    seal(d, 690, 296)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')

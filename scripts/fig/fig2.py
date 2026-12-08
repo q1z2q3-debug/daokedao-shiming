@@ -606,7 +606,22 @@ def sm17():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8, 9: sm9, 10: sm10, 11: sm11, 12: sm12, 13: sm13, 14: sm14, 15: sm15, 16: sm16, 17: sm17}
+def sm18():
+    s, _ = title_block('釋床帳第十八　以界立名')
+    s += [R(332, 152, 96, 58, 2.0), T(380, 190, '界', 26, INK, 'middle', True)]
+    s += [R(330, 92, 100, 40, 1.3, FADE), T(380, 117, '床：自裝載', 11, INK, 'middle', True)]
+    s += [R(330, 226, 100, 40, 1.3, FADE), T(380, 251, '席：可卷可釋', 11, INK, 'middle', True)]
+    s += [arrow(380, 132, 380, 152), arrow(380, 226, 380, 210)]
+    cells = [('帷　圍也', '自障圍', 92, 86), ('幕　在表', '表之稱', 522, 86),
+             ('慊　廉也', '障蔽為廉恥', 92, 240), ('屏風　障風', '可以屏障風', 522, 240)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 130, 52, 1.2, FADE), T(x + 65, y + 23, lb, 14, INK, 'middle', True),
+              T(x + 65, y + 41, note, 10, FADE, 'middle')]
+    s += concl(330, '床帳者，非臥具之謂，乃界之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8, 9: sm9, 10: sm10, 11: sm11, 12: sm12, 13: sm13, 14: sm14, 15: sm15, 16: sm16, 17: sm17, 18: sm18}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')
