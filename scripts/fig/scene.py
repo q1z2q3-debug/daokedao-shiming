@@ -827,7 +827,22 @@ def sc_yinshi_sm(d):
     caption(d, 690, 84, '釋飲食第十三　以工立名', size=15)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm}
+def sc_caibo_sm(d):
+    """释名014 释采帛：墨之五阶代五正色（墨分五色）。"""
+    txt(d, 380, 56, '青，生也　赤，赫也　黃，晃也　白，啟也　黑，晦也', 11, ZHE)
+    fills = [(124, 138, 130), (168, 96, 52), (212, 190, 142), (245, 238, 222), (52, 48, 44)]
+    notes = [('青', '象物生時'), ('赤', '太陽之色'), ('黃', '日光晃晃'),
+             ('白', '如冰啟時'), ('黑', '如晦冥時')]
+    xs = [130, 250, 370, 490, 610]
+    for x, f, (nm, tr) in zip(xs, fills, notes):
+        d.rectangle([P(x - 29, 100), P(x + 29, 244)], fill=f, outline=INK, width=int(1.1 * SS))
+        txt(d, x, 272, nm, 18, INK, True)
+        txt(d, x, 294, tr, 9.5, FADE)
+    txt(d, 380, 340, '五色皆取天時物象，不取諸染缸', 11, FADE)
+    caption(d, 690, 84, '釋采帛第十四　以象立名', size=15)
+    seal(d, 690, 300)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
