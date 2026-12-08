@@ -935,7 +935,25 @@ def sc_shuqi_sm(d):
     caption(d, 690, 76, '釋書契第十九　以信立名', size=15)
     seal(d, 690, 292)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm}
+def sc_dianyi_sm(d):
+    """释名020 释典艺：一经一纬，织而成文。"""
+    txt(d, 380, 46, '經，俓也　緯，圍也', 12, ZHE)
+    xs = [248 + i * 37 for i in range(8)]
+    for x in xs:
+        ink(d, [(x, 140), (x, 278)], w=1.3, col=FADE)
+    for y in (140, 186, 232, 278):
+        ink(d, [(236, y), (536, y)], w=2.2)
+    ink(d, [(536, 140), (528, 186), (536, 232), (528, 278)], w=1.2, col=FADE)
+    txt(d, 226, 176, '經', 13, INK, True, anchor='rm')
+    txt(d, 226, 196, '俓路', 9, FADE, anchor='rm')
+    txt(d, 546, 186, '緯', 13, INK, True, anchor='lm')
+    txt(d, 546, 206, '圍繞', 9, FADE, anchor='lm')
+    txt(d, 380, 328, '如俓路無所不通，可常用也', 11, INK)
+    txt(d, 380, 356, '反覆圍繞，以成經也', 10, FADE)
+    caption(d, 690, 76, '釋典藝第二十　以傳立名', size=15)
+    seal(d, 690, 292)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
