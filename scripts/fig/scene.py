@@ -712,7 +712,27 @@ def sc_zhou_sm(d):
     caption(d, 690, 84, '釋州國第七　以注以向', size=16)
     seal(d, 690, 360)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm}
+def sc_xing_sm(d):
+    """释名008 释形体：一身中轴八节，示「体，第也」。"""
+    import math
+    x = 380
+    ink(d, [(x, 116), (x, 356)], w=1.4, col=FADE)
+    segs = [('頭', '獨也', 128), ('項', '確也', 164), ('胸', '啌也', 200),
+            ('腹', '富也', 236), ('臂', '裨也', 272), ('股', '固也', 300),
+            ('膝', '伸也', 328), ('踵', '鍾聚也', 356)]
+    for i, (nm, tr, y) in enumerate(segs):
+        dot(d, x, y, 2.6)
+        side = -1 if i % 2 == 0 else 1
+        txt(d, x + side * 54, y - 6, nm, 15, INK, True)
+        txt(d, x + side * 54, y + 14, tr, 10, FADE)
+    # 轴顶
+    box(d, 348, 78, 412, 108, w=1.4)
+    txt(d, 380, 99, '第', 18, INK, True)
+    txt(d, 380, 62, '體，第也　骨肉毛血表裏大小相次第也', 11, ZHE)
+    caption(d, 690, 84, '釋形體第八　以第為序', size=16)
+    seal(d, 690, 300)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')

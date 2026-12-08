@@ -456,7 +456,22 @@ def sm7():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7}
+def sm8():
+    s, _ = title_block('釋形體第八　以第為序')
+    s += [R(332, 156, 96, 56, 2.0), T(380, 192, '人', 26, INK, 'middle', True)]
+    s += [R(330, 96, 100, 40, 1.3, FADE), T(380, 122, '仁：仁生物也', 11, INK, 'middle', True)]
+    s += [R(330, 232, 100, 40, 1.3, FADE), T(380, 258, '第：相次第也', 11, INK, 'middle', True)]
+    s += [arrow(380, 136, 380, 156), arrow(380, 232, 380, 212)]
+    cells = [('心　纖', '識纖微', 96, 66), ('肝　干', '木有枝干', 530, 66),
+             ('腎　引', '引水灌脈', 96, 246), ('踵　鍾', '上體所聚', 530, 246)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 134, 54, 1.2, FADE), T(x + 67, y + 24, lb, 14, INK, 'middle', True),
+              T(x + 67, y + 43, note, 10, FADE, 'middle')]
+    s += concl(318, '人者，非血肉之謂，乃第之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')
