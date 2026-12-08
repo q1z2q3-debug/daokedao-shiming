@@ -842,7 +842,28 @@ def sc_caibo_sm(d):
     caption(d, 690, 84, '釋采帛第十四　以象立名', size=15)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm}
+def sc_shoushi_sm(d):
+    """释名015 释首饰：五冕垂珠递减，名在画、别在珠。"""
+    txt(d, 380, 54, '冕，俛也　玄上纁下　前後垂珠　有文飾也', 11, ZHE)
+    items = [('衮冕', '畫卷龍', 5), ('鷩冕', '畫山雞', 4), ('毳冕', '畫水草', 3),
+             ('黻冕', '畫紩文', 2), ('玄冕', '無文', 1)]
+    xs = [130, 250, 370, 490, 610]
+    for (nm, tr, n), x in zip(items, xs):
+        ink(d, [(x - 38, 130), (x + 38, 130)], w=1.8)
+        ink(d, [(x - 38, 142), (x + 38, 142)], w=1.4)
+        ink(d, [(x - 38, 130), (x - 38, 142)], w=1.2)
+        ink(d, [(x + 38, 130), (x + 38, 142)], w=1.2)
+        for side in (-1, 1):
+            for i in range(n):
+                dot(d, x + side * 34, 147 + i * 8, 1.8)
+        txt(d, x, 114, nm, 15, INK, True)
+        txt(d, x, 214, tr, 9.5, FADE)
+    txt(d, 380, 282, '五冕之名皆從衣上之畫，其別則在前後垂珠轉減', 10.5, FADE)
+    txt(d, 380, 318, '名在畫，別在珠', 14, INK, True)
+    caption(d, 690, 84, '釋首飾第十五　以識立名', size=15)
+    seal(d, 690, 300)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
