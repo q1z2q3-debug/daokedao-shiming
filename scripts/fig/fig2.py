@@ -471,7 +471,22 @@ def sm8():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8}
+def sm9():
+    s, _ = title_block('釋姿容第九　以用立名')
+    s += [R(332, 152, 96, 58, 2.0), T(380, 190, '用', 26, INK, 'middle', True)]
+    s += [R(330, 92, 100, 40, 1.3, FADE), T(380, 117, '姿：取為資本', 11, INK, 'middle', True)]
+    s += [R(330, 226, 100, 40, 1.3, FADE), T(380, 251, '容：合事宜之用', 11, INK, 'middle', True)]
+    s += [arrow(380, 132, 380, 152), arrow(380, 226, 380, 210)]
+    cells = [('步　捕', '如有所伺捕', 96, 86), ('捧　逢', '兩手相逢', 530, 86),
+             ('拜　跌', '屈折下就', 96, 240), ('抱　保', '相親保也', 530, 240)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 134, 52, 1.2, FADE), T(x + 67, y + 23, lb, 14, INK, 'middle', True),
+              T(x + 67, y + 41, note, 10, FADE, 'middle')]
+    s += concl(330, '姿容者，非儀貌之謂，乃用之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8, 9: sm9}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')

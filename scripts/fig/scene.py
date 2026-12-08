@@ -732,7 +732,29 @@ def sc_xing_sm(d):
     caption(d, 690, 84, '釋形體第八　以第為序', size=16)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm}
+def foot(d, x, y, s=1.0):
+    """足迹印痕：淡赭实印，赭点三趾，掌底触地。"""
+    p = lambda a, b: (int(a * SS), int(b * SS))
+    d.ellipse([p(x - 6.6 * s, y - 10 * s), p(x + 6.6 * s, y + 10 * s)],
+              fill=(224, 210, 186), outline=(176, 122, 88), width=max(1, int(0.9 * SS)))
+    for dx, dy, r in [(-5.6, -19.0, 2.5), (-1.2, -21.4, 2.7), (3.2, -19.6, 2.5)]:
+        d.ellipse([p(x + dx - r, y + dy - r), p(x + dx + r, y + dy + r)], fill=(176, 122, 88))
+
+def sc_zi_sm(d):
+    """释名009 释姿容：地平一线，五足印渐密，示速度即情境。"""
+    txt(d, 380, 58, '姿，資也　容，用也　合事宜之用也', 11, ZHE)
+    steps = [('行', '抗足而前', 110), ('步', '如有所伺捕', 235),
+             ('趨', '赴所至', 335), ('走', '促有所奏', 425), ('奔', '有急變', 505)]
+    for nm, tr, x in steps:
+        txt(d, x, 132, nm, 17, INK, True)
+        txt(d, x, 156, tr, 9.5, FADE)
+        foot(d, x, 216, 1.75)
+    ink(d, [(62, 234), (620, 234)], w=1.2, col=FADE)
+    txt(d, 380, 296, '五等之行，不量其疾徐，而問其何事', 11, FADE)
+    caption(d, 690, 88, '釋姿容第九　以用立名', size=16)
+    seal(d, 690, 300)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
