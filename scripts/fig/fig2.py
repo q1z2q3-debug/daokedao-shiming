@@ -409,7 +409,22 @@ def sm4():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4}
+def sm5():
+    s, _ = title_block('釋丘第五　以成為名')
+    s += [R(332, 156, 96, 56, 2.0), T(380, 192, '丘', 26, INK, 'middle', True)]
+    s += [R(330, 96, 100, 40, 1.3, FADE), T(380, 122, '成：一／再／三', 12, INK, 'middle', True)]
+    s += [R(330, 232, 100, 40, 1.3, FADE), T(380, 258, '方位：前後左右', 12, INK, 'middle', True)]
+    s += [arrow(380, 136, 380, 156), arrow(380, 232, 380, 212)]
+    cells = [('頓', '一成而無殺', 96, 70), ('陶', '一重如陶', 530, 70),
+             ('宛', '中下如偃器', 96, 254), ('乘', '四馬之形', 530, 254)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 134, 56, 1.2, FADE), T(x + 67, y + 24, lb, 16, INK, 'middle', True),
+              T(x + 67, y + 44, note, 10, FADE, 'middle')]
+    s += concl(316, '丘者，非高之謂，乃成之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')

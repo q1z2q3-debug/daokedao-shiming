@@ -637,7 +637,31 @@ def sc_shui_sm(d):
     caption(d, 690, 84, '釋水第四　以準為聲', size=16)
     seal(d, 690, 360)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm}
+def sc_qiu_sm(d):
+    """释名005 释丘：三丘层叠，阶数可数（一成／再成／三成）。"""
+    import math
+    def hill(cx, y0, half, levels):
+        h, inset = 24, 16
+        ink(d, [(cx - half, y0), (cx + half, y0)], w=1.0, col=FADE)
+        for i in range(levels):
+            yl = y0 - i * h
+            hl = half - i * 14
+            ink(d, [(cx - hl, yl), (cx - hl + inset, yl - h),
+                    (cx + hl - inset, yl - h), (cx + hl, yl)], w=1.7)
+    hill(140, 250, 50, 1)
+    hill(310, 250, 66, 2)
+    hill(500, 250, 82, 3)
+    ink(d, [(60, 250), (700, 250)], w=0.9, col=FADE)
+    txt(d, 140, 272, '一成為頓丘', 10, FADE)
+    txt(d, 310, 272, '再成為陶丘', 10, FADE)
+    txt(d, 500, 272, '三成為昆侖丘', 10, FADE)
+    txt(d, 380, 310, '道出其右曰畫丘　道出其前曰載丘　道出其後曰昌丘', 10, FADE)
+    txt(d, 380, 332, '水出其前曰址丘　水出其後曰阻丘　水出其右曰沚丘　水出其左曰營丘', 10, FADE)
+    txt(d, 380, 356, '當途曰梧丘　澤中曰都丘', 10, FADE)
+    caption(d, 690, 84, '釋丘第五　以成為名', size=16)
+    seal(d, 690, 360)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
