@@ -1011,7 +1011,29 @@ def sc_yueqi_sm(d):
     caption(d, 690, 76, '釋樂器第二十二　以聲立名', size=15)
     seal(d, 690, 292)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm}
+def sc_bing_sm(d):
+    """释名023 释兵：弓之一身四名。"""
+    txt(d, 380, 46, '弓，穹也　弩，怒也', 12, ZHE)
+    pts = []
+    for t in range(0, 101, 2):
+        x = 196 + (368 * t) / 100.0
+        y = 186 + 56.0 * (1 - ((t - 50) / 50.0) ** 2)
+        pts.append((x, y))
+    ink(d, pts, w=3.0)
+    ink(d, [(196, 186), (564, 186)], w=1.0, col=FADE)
+    for x0, y0, x1, y1 in [(170, 178, 194, 186), (300, 130, 298, 214),
+                           (522, 236, 504, 202), (380, 286, 380, 242)]:
+        ink(d, [(x0, y0), (x1, y1)], w=0.9, col=FADE)
+    txt(d, 166, 172, '弭　以骨為之', 10, INK, anchor='rm')
+    txt(d, 300, 122, '淵　言曲宛也', 10, INK, anchor='mm')
+    txt(d, 380, 292, '弣　人所持撫', 10, INK, anchor='mm')
+    txt(d, 528, 244, '簫　言簫梢也', 10, INK, anchor='lm')
+    txt(d, 380, 340, '弓，穹也，張之穹窿然也', 11, INK)
+    txt(d, 380, 364, '一身四名：簫・弭・弣・淵　弩機五名：臂・牙・郭・懸刀・機', 9.5, FADE)
+    caption(d, 690, 76, '釋兵第二十三　以勢立名', size=15)
+    seal(d, 690, 292)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm, 23: sc_bing_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
