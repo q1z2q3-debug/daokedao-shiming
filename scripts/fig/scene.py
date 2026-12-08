@@ -863,7 +863,23 @@ def sc_shoushi_sm(d):
     caption(d, 690, 84, '釋首飾第十五　以識立名', size=15)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm}
+def sc_yifu_sm(d):
+    """释名016 释衣服：上衣下裳，一依一障，礼贯至足。"""
+    txt(d, 380, 46, '凡服，上曰衣，下曰裳', 12, ZHE)
+    # 衣：上狭下广
+    ink(d, [(300, 96), (460, 96), (492, 216), (268, 216), (300, 96)], w=1.6)
+    ink(d, [(336, 96), (378, 118), (420, 96)], w=1.4)
+    txt(d, 380, 150, '衣，依也', 13, INK, True)
+    txt(d, 380, 174, '人所依以芘寒暑', 10, FADE)
+    # 裳
+    ink(d, [(286, 244), (474, 244), (496, 352), (264, 352), (286, 244)], w=1.6)
+    txt(d, 380, 280, '裳，障也', 13, INK, True)
+    txt(d, 380, 304, '所以自障蔽也', 10, FADE)
+    txt(d, 380, 384, '履，禮也　飾足所以為禮也', 11.5, INK, True)
+    caption(d, 690, 84, '釋衣服第十六　以禮立名', size=15)
+    seal(d, 690, 300)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
