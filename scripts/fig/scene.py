@@ -1087,7 +1087,30 @@ def sc_chuan_sm(d):
     caption(d, 690, 76, '釋船第二十五　以循立名', size=15)
     seal(d, 690, 292)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm, 23: sc_bing_sm, 24: sc_che_sm, 25: sc_chuan_sm}
+def sc_jibing_sm(d):
+    """释名026 释疾病：气之四行。"""
+    txt(d, 380, 44, '客氣中人　并與正氣', 12, ZHE)
+    ring = [(380 + 64 * math.cos(a / 36.0 * math.pi), 198 + 64 * math.sin(a / 36.0 * math.pi))
+            for a in range(0, 73)]
+    ink(d, ring, w=1.8, jit=0)
+    txt(d, 380, 190, '氣', 22, INK, True)
+    txt(d, 380, 214, '并與正氣在膚體', 8.5, FADE)
+    for a in (90, -90, 0, 180):
+        x0 = 380 + 66 * math.cos(a * math.pi / 180)
+        y0 = 198 - 66 * math.sin(a * math.pi / 180)
+        x1 = 380 + 96 * math.cos(a * math.pi / 180)
+        y1 = 198 - 96 * math.sin(a * math.pi / 180)
+        ink(d, [(x0, y0), (x1, y1)], w=1.2)
+    txt(d, 380, 104, '厥逆　氣從下起，上行入心脅', 9.5, INK)
+    txt(d, 380, 300, '隤　氣下隤也', 9.5, INK)
+    txt(d, 292, 194, '痞　氣否結也', 9.5, INK, anchor='rm')
+    txt(d, 468, 194, '癢　氣在皮中，欲得發揚', 9.5, INK, anchor='lm')
+    txt(d, 380, 342, '疾病者，客氣中人急疾也', 11, INK)
+    txt(d, 380, 366, '病，并也，并與正氣在膚體中也', 9.5, FADE)
+    caption(d, 690, 76, '釋疾病第二十六　以氣立名', size=15)
+    seal(d, 690, 292)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm, 23: sc_bing_sm, 24: sc_che_sm, 25: sc_chuan_sm, 26: sc_jibing_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
