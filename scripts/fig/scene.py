@@ -796,7 +796,22 @@ def sc_qinshu_sm(d):
     caption(d, 690, 80, '釋親屬第十一　以續立名', size=15)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm}
+def sc_yanyu_sm(d):
+    """释名012 释言语：八德八方格，抽象皆以一个动词为骨。"""
+    txt(d, 380, 52, '道，導也　德，得也　仁，忍也　義，宜也', 11, ZHE)
+    cells = [('道', '通導萬物', 156, 86), ('德', '得事宜也', 424, 86),
+             ('仁', '好生惡殺', 156, 152), ('義', '裁制合宜', 424, 152),
+             ('禮', '得事體也', 156, 218), ('智', '無所不知', 424, 218),
+             ('信', '言相申束', 156, 284), ('孝', '愛好父母', 424, 284)]
+    for nm, tr, x, y in cells:
+        box(d, x, y, x + 150, y + 54, w=1.4)
+        txt(d, x + 24, y + 27, nm, 20, INK, True)
+        txt(d, x + 58, y + 29, tr, 10, FADE, False, 'lm')
+    txt(d, 380, 368, '八德之訓，皆以一動為骨', 10.5, FADE)
+    caption(d, 690, 84, '釋言語第十二　以行立名', size=15)
+    seal(d, 690, 300)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')

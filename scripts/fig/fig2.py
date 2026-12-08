@@ -516,7 +516,22 @@ def sm11():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8, 9: sm9, 10: sm10, 11: sm11}
+def sm12():
+    s, _ = title_block('釋言語第十二　以行立名')
+    s += [R(332, 152, 96, 58, 2.0), T(380, 190, '行', 26, INK, 'middle', True)]
+    s += [R(330, 92, 100, 40, 1.3, FADE), T(380, 117, '道：通導萬物', 11, INK, 'middle', True)]
+    s += [R(330, 226, 100, 40, 1.3, FADE), T(380, 251, '德：得事宜也', 11, INK, 'middle', True)]
+    s += [arrow(380, 132, 380, 152), arrow(380, 226, 380, 210)]
+    cells = [('仁　忍', '好生惡殺', 92, 86), ('義　宜', '裁制合宜', 522, 86),
+             ('勇　踊', '遇敵踴躍', 92, 240), ('怯　脅', '見敵恐脅', 522, 240)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 130, 52, 1.2, FADE), T(x + 65, y + 23, lb, 14, INK, 'middle', True),
+              T(x + 65, y + 41, note, 10, FADE, 'middle')]
+    s += concl(330, '言語者，非口舌之謂，乃行之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8, 9: sm9, 10: sm10, 11: sm11, 12: sm12}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')
