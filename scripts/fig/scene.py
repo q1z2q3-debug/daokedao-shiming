@@ -1110,7 +1110,25 @@ def sc_jibing_sm(d):
     caption(d, 690, 76, '釋疾病第二十六　以氣立名', size=15)
     seal(d, 690, 292)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm, 23: sc_bing_sm, 24: sc_che_sm, 25: sc_chuan_sm, 26: sc_jibing_sm}
+def sc_sangzhi_sm(d):
+    """释名027 释丧制：丧之一序，七节点。"""
+    txt(d, 380, 44, '死，澌也　葬，藏也', 12, ZHE)
+    ink(d, [(80, 208), (640, 208)], w=1.0, col=FADE)
+    steps = [('死', '澌，就消澌', 80), ('斂', '藏不復見', 172), ('殯', '賓也，稍遠', 264),
+             ('葬', '藏也', 356), ('虞', '安神使還', 448), ('祥', '加小善之飾', 540),
+             ('禫', '哀思益衰', 632)]
+    for nm, tr, x in steps:
+        ink(d, [(x, 200), (x, 216)], w=1.2)
+        dot(d, x, 208, 2.6, INK)
+        txt(d, x, 186, nm, 15, INK, True, anchor='mm')
+        txt(d, x, 232, tr, 9, FADE, anchor='mm')
+    txt(d, 380, 318, '丧制者，非死之谓，乃尽之谓', 11, INK)
+    txt(d, 380, 342, '柩，究也，送终随身之制皆究备也', 9.5, FADE)
+    txt(d, 380, 366, '禫，孝子之意澹然，哀思益衰也', 9.5, FADE)
+    caption(d, 690, 76, '釋喪制第二十七　以盡立名', size=15)
+    seal(d, 690, 292)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm, 23: sc_bing_sm, 24: sc_che_sm, 25: sc_chuan_sm, 26: sc_jibing_sm, 27: sc_sangzhi_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
