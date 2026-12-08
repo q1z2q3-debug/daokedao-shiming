@@ -914,7 +914,28 @@ def sc_chuangzhang_sm(d):
     caption(d, 690, 78, '釋床帳第十八　以界立名', size=15)
     seal(d, 690, 296)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm}
+def sc_shuqi_sm(d):
+    """释名019 释书契：一契中破，两半合而为信。"""
+    txt(d, 380, 46, '筆，述也　紙，砥也', 12, ZHE)
+    ink(d, [(196, 110), (378, 110), (378, 300), (196, 300), (196, 110)], w=1.4)
+    ink(d, [(382, 110), (564, 110), (564, 300), (382, 300), (382, 110)], w=1.4)
+    for y in range(118, 296, 9):
+        dot(d, 380, y, 1.1, FADE)
+    for ty in (152, 205, 258):
+        ink(d, [(366, ty), (378, ty)], w=2.0)
+        ink(d, [(382, ty), (394, ty)], w=2.0)
+    txt(d, 288, 188, '券', 22, INK, True)
+    txt(d, 288, 210, '相約束繾綣', 9.5, FADE)
+    txt(d, 473, 188, '莂', 22, INK, True)
+    txt(d, 473, 210, '大書中破別之', 9.5, FADE)
+    txt(d, 288, 246, '執其左', 9, FADE)
+    txt(d, 473, 246, '執其右', 9, FADE)
+    txt(d, 380, 336, '契，刻也，刻識其數也', 11, INK)
+    txt(d, 380, 360, '合則為信，分則各執其半', 10, FADE)
+    caption(d, 690, 76, '釋書契第十九　以信立名', size=15)
+    seal(d, 690, 292)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
