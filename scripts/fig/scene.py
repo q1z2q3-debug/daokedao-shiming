@@ -1,3 +1,4 @@
+import math
 # -*- coding: utf-8 -*-
 """图一：纸本（1328×699），Pillow 分层手绘。
 画布 760×400，三倍超采（SS=3），落盘 resize 1328×699。
@@ -1033,7 +1034,34 @@ def sc_bing_sm(d):
     caption(d, 690, 76, '釋兵第二十三　以勢立名', size=15)
     seal(d, 690, 292)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm, 23: sc_bing_sm}
+def sc_che_sm(d):
+    """释名024 释车：一车之要，轮舆辕盖轴。"""
+    txt(d, 380, 44, '車，居也　車，舍也', 12, ZHE)
+    cx, cy, r = 230, 262, 54
+    ring = [(cx + r * math.cos(a / 12.0 * math.pi), cy + r * math.sin(a / 12.0 * math.pi))
+            for a in range(0, 25)]
+    ink(d, ring, w=2.4)
+    for k in range(8):
+        a = k * math.pi / 4
+        ink(d, [(cx + 6 * math.cos(a), cy + 6 * math.sin(a)),
+                (cx + (r - 3) * math.cos(a), cy + (r - 3) * math.sin(a))], w=1.0, col=FADE)
+    dot(d, cx, cy, 2.4, INK)
+    ink(d, [(286, 190), (424, 190), (424, 254), (286, 254), (286, 190)], w=1.8)
+    ink(d, [(424, 236), (470, 248), (598, 266)], w=1.6)
+    lid = [(300 + i * 11, 176 - 12 * math.sin(i / 10.0 * math.pi)) for i in range(11)]
+    ink(d, lid, w=1.4)
+    ink(d, [(355, 166), (355, 190)], w=1.0, col=FADE)
+    ink(d, [(284, 262), (286, 250)], w=1.0, col=FADE)
+    txt(d, 230, 330, '輪　綸也，彌綸周匝', 10, INK, anchor='mm')
+    txt(d, 355, 274, '輿　舉也', 10, INK, anchor='mm')
+    txt(d, 560, 292, '轅　援也，車之大援', 10, INK, anchor='mm')
+    txt(d, 355, 136, '蓋　在上覆蓋人', 10, INK, anchor='mm')
+    txt(d, 380, 356, '車，聲如居，言行所以居人也', 11, INK)
+    txt(d, 380, 378, '軸，抽也　釭，空也　鐧，間也，使不相摩', 9.5, FADE)
+    caption(d, 690, 76, '釋車第二十四　以制立名', size=15)
+    seal(d, 690, 292)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm, 12: sc_yanyu_sm, 13: sc_yinshi_sm, 14: sc_caibo_sm, 15: sc_shoushi_sm, 16: sc_yifu_sm, 17: sc_gongshi_sm, 18: sc_chuangzhang_sm, 19: sc_shuqi_sm, 20: sc_dianyi_sm, 21: sc_yongqi_sm, 22: sc_yueqi_sm, 23: sc_bing_sm, 24: sc_che_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
