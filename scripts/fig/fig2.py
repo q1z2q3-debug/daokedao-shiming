@@ -501,7 +501,22 @@ def sm10():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8, 9: sm9, 10: sm10}
+def sm11():
+    s, _ = title_block('釋親屬第十一　以續立名')
+    s += [R(332, 152, 96, 58, 2.0), T(380, 190, '續', 26, INK, 'middle', True)]
+    s += [R(330, 92, 100, 40, 1.3, FADE), T(380, 117, '親：相隱襯也', 11, INK, 'middle', True)]
+    s += [R(330, 226, 100, 40, 1.3, FADE), T(380, 251, '屬：恩相連續', 11, INK, 'middle', True)]
+    s += [arrow(380, 132, 380, 152), arrow(380, 226, 380, 210)]
+    cells = [('雲孫　浮雲', '去己遠矣', 92, 86), ('來孫　呼來', '無服之外', 522, 86),
+             ('甥　男生', '男旁作生', 92, 240), ('孤　顧', '顧望無見', 522, 240)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 130, 52, 1.2, FADE), T(x + 65, y + 23, lb, 14, INK, 'middle', True),
+              T(x + 65, y + 41, note, 10, FADE, 'middle')]
+    s += concl(330, '親屬者，非血脈之謂，乃續之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3, 4: sm4, 5: sm5, 6: sm6, 7: sm7, 8: sm8, 9: sm9, 10: sm10, 11: sm11}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')

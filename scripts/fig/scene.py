@@ -775,7 +775,28 @@ def sc_zhangyou_sm(d):
     caption(d, 690, 80, '釋長幼第十　以變立名', size=15)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm}
+def sc_qinshu_sm(d):
+    """释名011 释亲属：一线九世，玄孙来孙之间断为无服。"""
+    txt(d, 380, 52, '親，襯也　屬，續也　恩相連續也', 11, ZHE)
+    nodes = [('己', '本也'), ('子', '孳也'), ('孫', '遜也'), ('曾孫', '義如曾祖'),
+             ('玄孫', '上懸最下'), ('來孫', '呼之乃來'), ('昆孫', '以禮貫連'),
+             ('仍孫', '禮仍有之'), ('雲孫', '遠如浮雲')]
+    x0, dx = 100, 65
+    ink(d, [(78, 160), (642, 160)], w=1.2, col=FADE)
+    for i, (nm, tr) in enumerate(nodes):
+        x = x0 + dx * i
+        dot(d, x, 160, 2.2)
+        txt(d, x, 122, nm, 16, INK, True)
+        txt(d, x, 142, tr, 9, FADE)
+    xb = x0 + dx * 4.5
+    ink(d, [(xb, 170), (xb, 236)], w=0.8, col=ZHE)
+    txt(d, xb - 8, 218, '五服止於玄孫', 10, FADE, False, 'rm')
+    txt(d, xb + 8, 218, '無服之外', 10, ZHE, False, 'lm')
+    txt(d, 380, 286, '皆為早娶晚死壽考者言也', 11, FADE)
+    caption(d, 690, 80, '釋親屬第十一　以續立名', size=15)
+    seal(d, 690, 300)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm, 4: sc_shui_sm, 5: sc_qiu_sm, 6: sc_dao_sm, 7: sc_zhou_sm, 8: sc_xing_sm, 9: sc_zi_sm, 10: sc_zhangyou_sm, 11: sc_qinshu_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')
