@@ -564,7 +564,36 @@ def sc_di_sm(d):
     caption(d, 690, 84, '釋地第二　以底承物', size=16)
     seal(d, 690, 300)
 
-SCENES = {1: sc_tian_sm, 2: sc_di_sm}
+def sc_shan_sm(d):
+    """释名003 释山：三峰一脊，峰头肿起为冢，腰间水脱为垺，山足为麓。"""
+    import math
+    ridge = [(56, 258), (130, 246), (200, 214), (250, 168), (300, 126), (340, 106),
+             (380, 100), (420, 118), (462, 152), (510, 196), (566, 236), (640, 254), (704, 260)]
+    ink(d, ridge, w=2.0)
+    # 峰头肿胀一点
+    dot(d, 380, 96, 3.2)
+    txt(d, 380, 76, '冢　腫也　言腫起也', 11, FADE)
+    # 山腰水：自右坡脱而下
+    wp = []
+    for k in range(26):
+        y = 168 + k * 5.2
+        x = 486 + 7 * math.sin(k / 2.4)
+        wp.append((x, y))
+    ink(d, wp, w=1.4, col=FADE)
+    txt(d, 528, 214, '垺　脫也', 11, FADE)
+    # 山足
+    ink(d, [(56, 300), (704, 300)], w=1.2, col=FADE)
+    txt(d, 604, 286, '麓　陸也', 11, FADE)
+    # 山腹：产
+    txt(d, 300, 200, '产', 30, INK, True)
+    txt(d, 300, 236, '山，產也　產生萬物', 12, ZHE)
+    # 阜、陵于左坡
+    txt(d, 118, 266, '阜　厚也', 10, FADE)
+    txt(d, 214, 288, '陵　隆也', 10, FADE)
+    caption(d, 690, 84, '釋山第三　以產為聲', size=16)
+    seal(d, 690, 326)
+
+SCENES = {1: sc_tian_sm, 2: sc_di_sm, 3: sc_shan_sm}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig1')

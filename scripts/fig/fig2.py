@@ -373,7 +373,24 @@ def sm2():
     s += [seal()]
     return s
 
-FIGS = {1: sm1, 2: sm2}
+def sm3():
+    s, _ = title_block('釋山第三　以產為聲')
+    s += [R(332, 156, 96, 56, 2.0), T(380, 192, '山', 26, INK, 'middle', True)]
+    s += [R(186, 164, 80, 40, 1.3, FADE), T(226, 190, '產', 18, INK, 'middle', True)]
+    s += [R(494, 164, 80, 40, 1.3, FADE), T(534, 190, '宣', 18, INK, 'middle', True)]
+    s += [arrow(266, 184, 332, 184), arrow(494, 184, 428, 184)]
+    s += [T(226, 224, '釋名：產，生物也', 10, FADE, 'middle'), T(534, 224, '說文：宣氣散生', 10, FADE, 'middle')]
+    cells = [('阜　厚', '言高厚也', 96, 70), ('陵　隆', '體高隆也', 530, 70),
+             ('冢　腫', '言腫起也', 96, 254), ('麓　陸', '水流順陸', 530, 254)]
+    for (lb, note, x, y) in cells:
+        s += [R(x, y, 134, 56, 1.2, FADE), T(x + 67, y + 24, lb, 15, INK, 'middle', True),
+              T(x + 67, y + 44, note, 10, FADE, 'middle')]
+    s += [T(380, 148, '兩訓相照', 11, FADE, 'middle')]
+    s += concl(316, '山者，非高之謂，乃產之謂')
+    s += [seal()]
+    return s
+
+FIGS = {1: sm1, 2: sm2, 3: sm3}
 
 def build(n):
     out = os.path.join(os.path.dirname(__file__), '..', '..', 'docs', 'assets', 'fig2')
